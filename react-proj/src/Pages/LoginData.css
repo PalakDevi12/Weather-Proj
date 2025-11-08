@@ -1,0 +1,56 @@
+.data{
+    width: 200px;
+    border-radius: 8px;
+    margin: 5px;
+    background-color:rgb(27, 137, 226);
+    color: white;
+ border-color: rgb(27, 137, 226);
+}
+.inf{
+    background-color: rgb(196, 246, 229);
+    
+}
+.Data1{
+    margin-top: 30px;
+}
+.Logindata{
+    margin-left: 20px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+.para{
+    font-size: 25px;
+}
+.Data{
+  background: linear-gradient(to right, #0ea5e9, #06b6d4);
+height: 419px;
+}
+.data1{
+    color: black;
+    text-align:center;
+    margin-top: 60px;
+}
+.data2{
+    text-align: center;
+    font-size: 20px;
+}
+.data3{
+  background-color: rgba(255, 255, 255, 0.15);
+    margin-top: 50px;
+    text-align: center;
+    width: 350px;
+    margin-bottom: 50px;
+    border-radius: 20px;
+}
+.data4{
+    margin-top: 20px;
+    font-size: 45px;
+}
+.data5{
+    color: black;
+    font-size: 25px;
+}
+.data6{
+    font-size: 20px;
+    margin-bottom: 30px;
+}
