@@ -29,7 +29,8 @@ const Favorites=()=>{
 
 <button className='exp-btn'> 🌏Explore List</button>
             </div>
-<div className="card" style={{width:"18rem", marginTop:"30px",  marginBottom:"30px",marginLeft:"30px"}}>
+            
+<div className="card" style={{width:"18rem", marginTop:"10px",  marginBottom:"30px",marginLeft:"30px"}}>
 <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnNTa9ZAzNu1aFgqYorjpbwRrSnErBDPYfhQ&s" className="card-img-top" alt="..."/>
   <div className="card-body">
     <div className="row">
@@ -52,6 +53,7 @@ const Favorites=()=>{
 </div>
   </div>
 </div>
+
 <div 
   className="container" 
   style={{ boxShadow: "0 4px 8px 0 grey, 0 6px 20px 0 grey", padding: "20px", borderRadius: "10px", marginBottom:"80px",marginTop:"50px",}}
@@ -91,3 +93,4 @@ const Favorites=()=>{
     )
 }
 export default Favorites;
+

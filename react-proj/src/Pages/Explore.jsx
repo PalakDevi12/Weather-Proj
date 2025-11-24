@@ -1,38 +1,115 @@
-import'./Explore.css'
-const Explore=()=>{
-    return(
-        <>
-       
-  <div class="discover">
-    <div class="discover-header">
-      <h2>Discover Nearby</h2>
-      <button class="view-all">View All</button>
-    </div>
+import React, { useContext } from "react";
+import "./EXplore.css";
+import Navbar from "../components/Navbar";
+import { Navigate } from "react-router-dom";
+import Locationcontext from "../Context/Locationcontext";
 
-    <div class="discover-content">
-      <div class="map-icon">
-        <img src="https://cdn-icons-png.flaticon.com/512/854/854878.png" alt="map icon"/>
-      </div>
-      <h3>No places found nearby</h3>
-      <p>Enable location access to discover amazing places near you!</p>
-      <button class="enable-btn">Enable Location</button>
-    </div>
+const Explore = () => {
+ 
+  const { explore, getLocation } = useContext(Locationcontext);
 
-    <div class="discover-options">
-      <h4>What would you like to do?</h4>
-      <div class="option-buttons">
-        <button class="option"><img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt=""/> Find Food</button>
-        <button class="option"><img src="https://cdn-icons-png.flaticon.com/512/4290/4290854.png" alt=""/> Shopping</button>
-        <button class="option"><img src="https://cdn-icons-png.flaticon.com/512/942/942748.png" alt=""/> Entertainment</button>
-        <button class="option"><img src="https://cdn-icons-png.flaticon.com/512/190/190411.png" alt=""/> Activities</button>
-      </div>
-    </div>
+  // FIXED: explore fallback
+  const filteredPlaces = (explore || []).filter((place) => {
+    return place?.properties?.name !== undefined;
+  });
 
-    <button class="search-btn">🔍</button>
-  </div>
+  console.log("filtered: ", filteredPlaces);
 
+  return (
+    <>
+      {filteredPlaces.length > 0 ? (
+        filteredPlaces.map((place) => {
+          return (
+            // REMOVED fragment and kept your card as-is
+            <div
+              key={place.properties.name}
+              className="col-12 col-sm-6 col-lg-4 col-xl-3"
+            >
+              <div className="card h-100 shadow-sm position-relative border-0">
+                <button
+                  className="btn btn-sm position-absolute top-0 end-0 m-2 p-0 d-flex align-items-center justify-content-center"
+                  style={{
+                    width: "28px",
+                    height: "28px",
+                    borderRadius: "50%",
+                    border: "1px solid #ff6b6b",
+                    color: "#ff6b6b",
+                    backgroundColor: "white",
+                    fontSize: "16px",
+                    zIndex: 10,
+                  }}
+                >
+                  ×
+                </button>
 
-        </>
-    )
-}
-export default Explore
+                <div
+                  className="position-relative overflow-hidden"
+                  style={{ height: "180px" }}
+                >
+                  <img
+                    // FIXED: added src
+                    src={
+                      place?.properties?.image ||
+                      "https://via.placeholder.com/300x200?text=No+Image"
+                    }
+                    className="w-100 h-100 object-fit-cover"
+                    style={{
+                      borderTopLeftRadius: "0.375rem",
+                      borderTopRightRadius: "0.375rem",
+                    }}
+                    onError={(e) => {
+                      e.target.src =
+                        "https://via.placeholder.com/300x200?text=No+Image";
+                    }}
+                  />
+                </div>
+
+                <div className="card-body text-center pt-3">
+                  <h5 className="card-title fw-semibold">
+                    {place.properties.name}
+                  </h5>
+                  <p className="card-text text-muted small">
+                    Popular local spot: {place.properties.name}
+                  </p>
+
+                  <span className="badge bg-primary rounded-pill px-3 py-2 mb-3">
+                    Amenity
+                  </span>
+
+                  <p className="text-muted small">Saved on</p>
+                  <p className="text-muted small">
+                    {place.properties.address_line2}
+                  </p>
+
+                  <div className="d-flex gap-2 mt-3">
+                    <button className="btn btn-outline-primary flex-fill">
+                      View
+                    </button>
+                    <button className="btn btn-outline-primary flex-fill">
+                      Directions
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })
+      ) : (
+        <div className="center-section">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/854/854878.png"
+            alt="map"
+            className="map-icon"
+          />
+          <h3>No places found nearby</h3>
+          <p>Enable location access to discover amazing places near you!</p>
+          <button className="enable-btn" onClick={getLocation}>
+            Enable Location
+          </button>
+        </div>
+      )}
+    </>
+  );
+};
+
+export default Explore;

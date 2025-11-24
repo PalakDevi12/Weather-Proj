@@ -6,24 +6,32 @@ import Profile from './Pages/Profile';
 import Favorites from './Pages/Favorites';
 import Explore from './Pages/Explore';
 import Login from './Pages/Login';
-import LoginData from './Pages/LoginData';
 import PageNotFound from'./Pages/PageNotFound'
+import Register from './Pages/Register';
+import EditProfile from './Pages/EditProfile';
+import { AuthProvider } from './Context/Authcontext';
+import { LocationProvider } from './Context/Locationcontext';
 
 
 function App() {
   return (
     <BrowserRouter>
+    <AuthProvider>
+      <LocationProvider>
       <Routes>
         <Route path="/" element={<Home />} />
-       <Route path="/Profile" element={<Profile/>}/>
        <Route path="/Favorites" element={<Favorites/>}/>
        <Route path="/Explore" element={<Explore/>}/>
        <Route path="/Login" element={<Login/>}/>
-      </Routes>
-    </BrowserRouter>
+              <Route path="/Profile" element={<Profile/>}/>
+              <Route path="/edit-profile" element={<EditProfile/>}/>
+       <Route path="/Register" element={<Register/>}/>
+               <Route path="*/" element={<PageNotFound />} />
 
-    // <PageNotFound/>
-    // <LoginData/>
+      </Routes>
+      </LocationProvider>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
 
